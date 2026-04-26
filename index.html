@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>Leonardo Nuccilli - Graphic Designer</title>
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .text-accent { color: oklch(66.7% 0.295 322.15); }
+        .bg-accent { background-color: oklch(66.7% 0.295 322.15); }
+        .border-accent { border-color: oklch(66.7% 0.295 322.15); }
+        .border-accent-30 { border-color: color-mix(in oklch, oklch(66.7% 0.295 322.15) 30%, transparent); }
+        .hero-title {
+            font-size: clamp(2.2rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.0;
+            letter-spacing: -0.02em;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            font-weight: 800;
+        }
+        .portfolio-item:hover .portfolio-overlay { background-color: rgba(0,0,0,0.5) !important; }
+        .portfolio-item:hover .portfolio-title { color: oklch(66.7% 0.295 322.15) !important; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-fadein { animation: fadeIn 0.3s ease; }
+
+        /* Mobile menu open state */
+        #mobile-menu.open { display: flex; }
+    </style>
+</head>
+<body class="bg-[#0f0f0f] text-white leading-relaxed">
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 w-full bg-[rgba(15,15,15,0.95)] backdrop-blur-md z-[1000] border-b border-white/10 transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-bold text-white no-underline">Leonardo Nuccilli</a>
+
+            <!-- Desktop Links -->
+            <ul class="hidden md:flex gap-8 list-none">
+                <li><a href="#portfolio" class="text-white no-underline text-sm uppercase tracking-widest font-medium hover:text-[oklch(66.7%_0.295_322.15)] transition-colors duration-300">Portfolio</a></li>
+                <li><a href="#skills" class="text-white no-underline text-sm uppercase tracking-widest font-medium hover:text-[oklch(66.7%_0.295_322.15)] transition-colors duration-300">Skills</a></li>
+                <li><a href="#contatti" class="text-white no-underline text-sm uppercase tracking-widest font-medium hover:text-[oklch(66.7%_0.295_322.15)] transition-colors duration-300">Contact</a></li>
+            </ul>
+
+            <!-- Hamburger Button -->
+            <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2 cursor-pointer bg-transparent border-none" aria-label="Menu">
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar1"></span>
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar2"></span>
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="bar3"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden flex-col gap-0 bg-[rgba(15,15,15,0.98)] border-t border-white/10 px-5 pb-6 pt-4">
+            <a href="#portfolio" class="mobile-link text-white no-underline text-sm uppercase tracking-widest font-medium py-3 border-b border-white/5 hover:text-[oklch(66.7%_0.295_322.15)] transition-colors duration-300">Portfolio</a>
+            <a href="#skills" class="mobile-link text-white no-underline text-sm uppercase tracking-widest font-medium py-3 border-b border-white/5 hover:text-[oklch(66.7%_0.295_322.15)] transition-colors duration-300">Skills</a>
+            <a href="#contatti" class="mobile-link text-white no-underline text-sm uppercase tracking-widest font-medium py-3 hover:text-[oklch(66.7%_0.295_322.15)] transition-colors duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-start pt-24 pb-16 bg-gradient-to-br from-[#0f0f0f] to-[#1a1a1a]">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-8 w-full">
+            <div class="max-w-[900px]">
+                <h1 class="hero-title">
+                    <span>I make</span><br>
+                    <span class="text-fuchsia-500">Beautiful Things</span>
+                </h1>
+                <p class="text-base md:text-[18.8px] text-[#ccc]">
+                    Hi, I'm <span class="text-white font-bold">Leonardo Nuccilli</span>. I live off graphic design, ideas, and <br>visual identities.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#portfolio" class="text-center bg-accent text-[#0f0f0f] px-8 py-4 font-bold uppercase tracking-widest border border-accent rounded-full transition-all duration-300 hover:bg-transparent hover:text-accent no-underline">Portfolio</a>
+                    <a href="#contatti" class="text-center bg-transparent text-accent px-8 py-4 font-bold uppercase tracking-widest rounded-full transition-all duration-300 hover:bg-accent hover:text-[#0f0f0f] no-underline" style="border: 0.5px solid oklch(66.7% 0.295 322.15);">Contact me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="border-t border-white/10">
+
+        <!-- Project 2 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(2)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Cantina_Tollo.jpg');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Label Restyling</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Cantina Tollo</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(5)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Guardati_Brand.png');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Brand Identity & Photography</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Guardati Brand</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(1)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Arse_Dumont.png');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Logo Design</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Arse Dumont</h3>
+                </div>
+            </div>
+        </div>
+
+<!-- Project 3 -->
+<div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(3)">
+    <div class="relative w-full h-[420px] md:h-[600px] lg:h-[800px] flex items-end overflow-hidden">
+
+        <!-- Video Background -->
+        <video
+            class="absolute inset-0 w-full h-full object-cover"
+            src="VIDEO/Arrocco.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+        ></video>
+
+        <!-- Overlay -->
+        <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+
+        <!-- Text -->
+        <div class="relative p-6 md:p-12 text-white w-full">
+            <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Brand Identity</p>
+            <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Arrocco Hotel & Student</h3>
+        </div>
+    </div>
+</div>
+
+        <!-- Project 6 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(6)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Dialoghi_di_Stile.png');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Book</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Dialoghi di Stile</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(4)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Character.png');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Exhibition</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Character</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 7 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(7)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Little_Joe.png');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Creativity</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Personal Projects</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 7 -->
+        <div class="portfolio-item relative overflow-hidden cursor-pointer border-b border-white/10 transition-all duration-300" onclick="openProjectModal(7)">
+            <div class="w-full h-[420px] md:h-[600px] lg:h-[800px] bg-cover bg-center relative flex items-end" style="background-image: url('IMG/Symphonia.png');">
+                <div class="portfolio-overlay absolute inset-0 bg-black/10 transition-all duration-300"></div>
+                <div class="relative p-6 md:p-12 text-white w-full">
+                    <p class="text-xs md:text-base font-medium uppercase tracking-widest ml-1 md:ml-2.5">Magazine</p>
+                    <h3 class="portfolio-title text-4xl md:text-[60px] font-black transition-colors duration-300">Symphonia</h3>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="hidden fixed inset-0 bg-black/90 z-[2000] overflow-y-auto modal-fadein">
+        <div class="relative min-h-screen flex flex-col">
+            <button onclick="closeProjectModal()" class="fixed top-4 right-4 md:top-8 md:right-8 z-[2001] bg-accent text-[#0f0f0f] border-none px-4 md:px-6 py-2.5 md:py-3 font-semibold cursor-pointer rounded-full text-xs md:text-sm uppercase transition-all duration-300 hover:opacity-80">✕ Close</button>
+            <div class="py-16 md:py-24 flex-1">
+                <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+                    <div id="modalContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <section id="skills" class="py-16 md:py-24 border-t border-white/10">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+            <h2 class="section-title">Strumenti e <span class="text-accent">Competenze</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-10 md:mt-12">
+
+                <div class="bg-[#1a1a1a] p-6 md:p-8 border border-accent-30">
+                    <h3 class="text-lg md:text-xl mb-4 text-accent">Design Tools</h3>
+                    <ul class="list-none text-[#ccc] space-y-2 text-sm md:text-base">
+                        <li>✓ Adobe Photoshop</li>
+                        <li>✓ Adobe Illustrator</li>
+                        <li>✓ Adobe XD</li>
+                        <li>✓ Figma</li>
+                        <li>✓ After Effects</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#1a1a1a] p-6 md:p-8 border border-accent-30">
+                    <h3 class="text-lg md:text-xl mb-4 text-accent">Competenze</h3>
+                    <ul class="list-none text-[#ccc] space-y-2 text-sm md:text-base">
+                        <li>✓ Branding & Identity</li>
+                        <li>✓ UI/UX Design</li>
+                        <li>✓ Print Design</li>
+                        <li>✓ Motion Graphics</li>
+                        <li>✓ Web Design</li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#1a1a1a] p-6 md:p-8 border border-accent-30 sm:col-span-2 lg:col-span-1">
+                    <h3 class="text-lg md:text-xl mb-4 text-accent">Soft Skills</h3>
+                    <ul class="list-none text-[#ccc] space-y-2 text-sm md:text-base">
+                        <li>✓ Comunicazione Visiva</li>
+                        <li>✓ Problem Solving</li>
+                        <li>✓ Collaborazione</li>
+                        <li>✓ Creatività</li>
+                        <li>✓ Attenzione ai Dettagli</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contatti -->
+    <section id="contatti" class="py-16 md:py-24 border-t border-white/10">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+            <h2 class="section-title">Let's start a project <span class="text-accent">Together</span></h2>
+            <p class="text-base md:text-lg text-[#ccc] max-w-[700px] mb-10 md:mb-12">
+                Do you have a project in mind? We collaborate to do great things
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 mb-12">
+
+                <!-- Contatti diretti -->
+                <div>
+                    <h3 class="text-lg md:text-xl mb-6 md:mb-8">Contact me</h3>
+                    <div class="mb-6">
+                        <p class="text-[#999] text-xs uppercase tracking-widest mb-2">Email</p>
+                        <a href="mailto:nuccillileonardo@gmail.com" class="text-accent no-underline text-base md:text-lg hover:opacity-80 transition-opacity break-all">nuccillileonardo@gmail.com</a>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-[#999] text-xs uppercase tracking-widest mb-2">Telefono</p>
+                        <a href="tel:+393661997677" class="text-accent no-underline text-base md:text-lg hover:opacity-80 transition-opacity">+39 3661997677</a>
+                    </div>
+                    <div>
+                        <p class="text-[#999] text-xs uppercase tracking-widest mb-2">Social</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://it.linkedin.com/in/leonardo-nuccilli" class="text-accent no-underline text-base md:text-lg hover:opacity-80 transition-opacity">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form class="bg-[#1a1a1a] p-6 md:p-10 border border-accent-30">
+                    <div class="mb-5 md:mb-6">
+                        <label class="block mb-2 text-accent font-medium text-sm md:text-base">Name</label>
+                        <input type="text" placeholder="Your name" class="w-full p-3 bg-[#0f0f0f] border border-[#444] text-white outline-none focus:border-accent transition-colors text-sm md:text-base">
+                    </div>
+                    <div class="mb-5 md:mb-6">
+                        <label class="block mb-2 text-accent font-medium text-sm md:text-base">Email</label>
+                        <input type="email" placeholder="Your email" class="w-full p-3 bg-[#0f0f0f] border border-[#444] text-white outline-none focus:border-accent transition-colors text-sm md:text-base">
+                    </div>
+                    <div class="mb-5 md:mb-6">
+                        <label class="block mb-2 text-accent font-medium text-sm md:text-base">Message</label>
+                        <textarea placeholder="Tell me about your project..." rows="5" class="w-full p-3 bg-[#0f0f0f] border border-[#444] text-white resize-none outline-none focus:border-accent transition-colors text-sm md:text-base"></textarea>
+                    </div>
+                    <button class="w-full bg-accent text-[#0f0f0f] py-4 font-bold uppercase tracking-widest border border-accent rounded-full transition-all duration-300 hover:bg-transparent hover:text-accent cursor-pointer text-sm md:text-base">Send Message</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-10 md:py-12 text-center text-[#999]">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+            <p class="mb-3 text-sm md:text-base">© 2026 Leonardo Nuccilli - Graphic Designer</p>
+            <p class="text-xs md:text-sm">Designed with passion | Crafted with creativity</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('open');
+            if (isOpen) {
+                mobileMenu.classList.remove('open');
+                mobileMenu.classList.add('hidden');
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+            } else {
+                mobileMenu.classList.add('open');
+                mobileMenu.classList.remove('hidden');
+                bar1.style.transform = 'translateY(8px) rotate(45deg)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                mobileMenu.classList.add('hidden');
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+            });
+        });
+
+        const projects = {
+            1: {
+                title: "Brand Identity", category: "Branding", year: "2024", client: "Startup Tech",
+                shortDesc: "Creazione di identità visuale completa per startup innovativa nel settore tech.",
+                fullDesc: "Quando la startup si è rivolta a me, avevano chiaro il loro obiettivo: emergere in un mercato competitivo con un'identità visuale forte e memorabile. Ho condotto una ricerca approfondita sul loro settore, i loro competitor e il loro target audience. Il risultato è stata un'identità coerente, moderna e scalabile su tutti i touchpoint.",
+                images: [
+                    { src: "IMG/Arse_Dumont.png", title: "Logo Design", desc: "Sviluppo del logo principale con variazioni" },
+                    { src: "IMG/Arse_Dumont.png", title: "Color Palette", desc: "Ricerca e selezione della palette colori" },
+                    { src: "IMG/Arse_Dumont.png", title: "Typography", desc: "Scelta e pairing di tipologie" }
+                ]
+            },
+            2: {
+                title: "UI/UX Design", category: "E-commerce", year: "2024", client: "E-commerce Platform",
+                shortDesc: "Interfaccia intuitiva e moderna per piattaforma e-commerce con focus su user experience.",
+                fullDesc: "La sfida era creare un'esperienza di shopping online che fosse allo stesso tempo attraente, facile da usare e altamente conversione-oriented. Ho condotto test di usabilità, creato wireframe e prototipato le interfacce principali.",
+                images: [
+                    { src: "IMG/Arse_Dumont.png", title: "Homepage Design", desc: "Progettazione della pagina home" },
+                    { src: "IMG/Arse_Dumont.png", title: "Product Listing", desc: "Layout ottimizzato per visualizzazione" },
+                    { src: "IMG/Arse_Dumont.png", title: "Checkout", desc: "Processo di checkout optimizzato" }
+                ]
+            },
+            3: {
+                title: "Mobile App Design", category: "Lifestyle", year: "2023", client: "Productivity App",
+                shortDesc: "Design responsivo per applicazione mobile con animazioni fluide e micro-interazioni.",
+                fullDesc: "L'app doveva essere intuitiva fin dal primo utilizzo, anche per utenti non tecnici. Ho creato un design minimalista ma sofisticato, con animazioni che guidano l'utente senza risultare invasive.",
+                images: [
+                    { src: "IMG/Arse_Dumont.png", title: "Onboarding", desc: "Sequenza di onboarding" },
+                    { src: "IMG/Arse_Dumont.png", title: "Home Screen", desc: "Dashboard principale" },
+                    { src: "IMG/Arse_Dumont.png", title: "Dark Mode", desc: "Supporto per modalità scura" }
+                ]
+            }
+        };
+
+        function openProjectModal(projectId) {
+            const project = projects[projectId];
+            const modal = document.getElementById('projectModal');
+            const modalContent = document.getElementById('modalContent');
+
+            const imagesHTML = project.images.map(img => `
+                <div class="bg-[#1a1a1a] rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-1" style="border: 1px solid color-mix(in oklch, oklch(66.7% 0.295 322.15) 20%, transparent);">
+                    <img src="${img.src}" alt="${img.title}" class="w-full h-[200px] md:h-[300px] object-cover">
+                    <div class="p-4 md:p-6">
+                        <h3 class="text-lg md:text-xl text-accent mb-2">${img.title}</h3>
+                        <p class="text-[#ccc] text-sm md:text-[0.95rem]">${img.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            modalContent.innerHTML = `
+                <div class="mb-8 md:mb-12">
+                    <p class="text-accent text-xs md:text-sm uppercase tracking-widest font-semibold mb-2">${project.category}</p>
+                    <h1 class="text-3xl md:text-[3.5rem] font-black mb-4 text-white leading-tight">${project.title}</h1>
+                    <p class="text-base md:text-xl text-[#ccc] max-w-[800px] leading-relaxed">${project.shortDesc}</p>
+                </div>
+                <div class="my-8 md:my-16 p-5 md:p-8 bg-[#1a1a1a] border-l-4 rounded-r-md" style="border-color: oklch(66.7% 0.295 322.15);">
+                    <p class="text-[#ccc] text-base md:text-lg leading-relaxed">${project.fullDesc}</p>
+                </div>
+                <div class="grid grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-16">
+                    <div>
+                        <p class="text-[#999] text-xs uppercase tracking-widest mb-1 md:mb-2">Anno</p>
+                        <p class="text-sm md:text-lg text-white">${project.year}</p>
+                    </div>
+                    <div>
+                        <p class="text-[#999] text-xs uppercase tracking-widest mb-1 md:mb-2">Cliente</p>
+                        <p class="text-sm md:text-lg text-white">${project.client}</p>
+                    </div>
+                    <div>
+                        <p class="text-[#999] text-xs uppercase tracking-widest mb-1 md:mb-2">Settore</p>
+                        <p class="text-sm md:text-lg text-white">${project.category}</p>
+                    </div>
+                </div>
+                <h2 class="text-xl md:text-[2rem] mb-6 md:mb-8 text-accent font-extrabold">Fotografie del Progetto</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 mb-12">
+                    ${imagesHTML}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('block');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('block');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) closeProjectModal();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('main-nav');
+            nav.style.borderBottomColor = window.scrollY > 50
+                ? 'rgba(255, 215, 0, 0.2)'
+                : 'rgba(255, 255, 255, 0.1)';
+        });
+    </script>
+</body>
+</html>
